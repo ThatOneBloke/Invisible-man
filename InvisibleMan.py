@@ -46,8 +46,11 @@ while RawVideo.isOpened():
     FinalOutput = cv2.addWeighted(result1, 1, result2, 1, 0)
     #this will combine the images to a 1 to 1 ratio, which is why the ones are in front of the result variables. The 0 (which is false) will ensure the images are added no matter if they aren't the same.
     cv2.imshow("Invisible Man", FinalOutput)
+    if cv2.waitKey(1) & 0xFF == ord('q'): 
+        break
 
-cv2.waitKey(0)
-#it will hold the window until the user presses a key
+cv2.destroyAllWindows()
+#it will destroy all windows
+
 cv2.destroyAllWindows()
 #it will destroy all windows
